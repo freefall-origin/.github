@@ -13,7 +13,7 @@
 [Main repository](https://github.com/freefall-origin/freefall-origin) &nbsp;·&nbsp; [Research roadmap](https://github.com/freefall-origin/freefall-origin/blob/main/docs/ROADMAP.md) &nbsp;·&nbsp; [Results](https://github.com/freefall-origin/freefall-origin/blob/main/docs/RESULTS.md) &nbsp;·&nbsp; [Contributing](https://github.com/freefall-origin/freefall-origin/blob/main/CONTRIBUTING.md)
 
 ![Status](https://img.shields.io/badge/status-early--stage%20research-2f6fbf?style=flat-square)
-![Version](https://img.shields.io/badge/prototype-v0.2.0-2f6fbf?style=flat-square)
+![Version](https://img.shields.io/badge/prototype-v0.4.0-2f6fbf?style=flat-square)
 ![License](https://img.shields.io/badge/code-Apache--2.0-1f3864?style=flat-square)
 ![Docs](https://img.shields.io/badge/docs-CC--BY--4.0-1f3864?style=flat-square)
 
@@ -41,20 +41,20 @@ It explores whether a single prediction-error gate can control both sparse compu
   <tr>
     <td width="33%" valign="top">
       <h3>Event-sparse</h3>
-      Only active inputs are gathered during prediction. In the prototype, counted active-input forward work is about <strong>13&times; lower</strong> than a dense-equivalent layer &mdash; though a fairness test found no wall-clock win at this scale.
+      Only active inputs are gathered during prediction. Counted active-input forward work is about <strong>13&times; lower</strong> than a dense-equivalent layer at the base setting, but fairness tests found no wall-clock win and compute-matched dense baselines underfit for the same reason.
     </td>
     <td width="33%" valign="top">
       <h3>Local learning</h3>
-      A synaptic row updates only when its prediction error exceeds a threshold. Relative to <em>ungated local learning</em>, this cuts local edge writes by about <strong>4.6&times;</strong>. It is not a demonstrated write win over minibatch Adam.
+      A synaptic row updates only when its prediction error exceeds a threshold. Relative to <em>ungated local learning</em>, this cuts local edge writes by <strong>1.6&ndash;6.7&times;</strong> depending on load and shift. It is not a demonstrated write win over tuned dense Adam.
     </td>
     <td width="33%" valign="top">
       <h3>Surprise-gated</h3>
-      After an unannounced rule change, the gate opens transiently and recovery reaches the criterion in <strong>1,000 vs 1,500</strong> steps for the ungated local learner on the current benchmark.
+      After unannounced rule changes, the gate opens transiently and speeds recovery: <strong>1,000 vs 1,450&ndash;1,500</strong> steps for the ungated local learner on synthetic switch tests (E2/E5).
     </td>
   </tr>
 </table>
 
-> **Scope matters &mdash; and so do negative results.** On one synthetic sparse-event prediction task, a development-tuned one-pass dense Adam baseline matches or slightly beats PG-PAN, is better calibrated, and runs ~12&ndash;16&times; faster in measured CPU wall time (E4 fairness test, n=5 held-out seeds). PG-PAN is **not** a demonstrated efficient alternative to backpropagation. What survives is a mechanism observation: one-pass local learning reaches the same accuracy plateau without backprop, the residual gate reduces local writes relative to ungated local learning, and it reopens after a rule switch. Natural-data, deep-stack, hardware, and energy results remain untested.
+> **Scope matters &mdash; and so do negative results.** This prototype did not establish an accuracy or efficiency advantage. On a synthetic sparse-event task, a tuned one-pass dense Adam baseline matches or beats PG-PAN, is better calibrated, and runs ~12&ndash;16&times; faster in CPU wall time (E4). Stress tests (E5) show the gate's write/recovery effect survives switches and drift only relative to ungated local learning, shrinks under load, and fails a non-additive XOR control. On a natural eventized handwritten-digit task (E6), tuned dense linear and MLP-64 baselines match or beat PG-PAN with no decisive wall-time penalty; dense MLP-64 is significantly better on F1, exact pattern accuracy, and BCE. PG-PAN is **not** a demonstrated efficient alternative to backpropagation or a scaling architecture. The program is pivoting to its next hypotheses (H05/H07).
 
 [Read the full results and limitations →](https://github.com/freefall-origin/freefall-origin/blob/main/docs/RESULTS.md)
 
@@ -69,9 +69,9 @@ It explores whether a single prediction-error gate can control both sparse compu
 
 ## Roadmap
 
-- **Now** — Publish the v0.2.0 fairness result (tuned one-pass dense baselines erase PG-PAN's apparent efficiency advantage) and run capacity/overlap, multi-switch, and natural eventized stress tests with fair baselines.
-- **Next** — Test the mechanism on natural sparse-event data and a two-layer local-learning stack. Publish the result either way.
-- **Later** — Explore stronger alternative primitives — relational vector symbols, predictive reservoirs, compositional event schemas — and hardware-aware sparse implementations.
+- **Now** — The bounded falsification cycle is complete (v0.4.0): E5 stress tests and E6 natural eventized task did not establish an advantage over tuned dense baselines. PG-PAN is retained as a negative/mechanism study.
+- **Next** — Pivot to the next hypotheses (H05 relational/vector-symbolic computation, H07 compositional event schemas) with fresh pre-registered falsifiable tests.
+- **Later** — Explore stronger alternative primitives and, if justified by evidence, hardware-aware sparse implementations.
 
 [See the 90-day roadmap →](https://github.com/freefall-origin/freefall-origin/blob/main/docs/ROADMAP.md)
 
