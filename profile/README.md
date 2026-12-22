@@ -54,7 +54,7 @@ It explores whether a single prediction-error gate can control both sparse compu
   </tr>
 </table>
 
-> **Scope matters &mdash; and so do negative results.** This prototype did not establish an accuracy or efficiency advantage. On a synthetic sparse-event task, a tuned one-pass dense Adam baseline matches or beats PG-PAN, is better calibrated, and runs ~12&ndash;16&times; faster in CPU wall time (E4). Stress tests (E5) show the gate's write/recovery effect survives switches and drift only relative to ungated local learning, shrinks under load, and fails a non-additive XOR control. On a natural eventized handwritten-digit task (E6), tuned dense linear and MLP-64 baselines match or beat PG-PAN with no decisive wall-time penalty; dense MLP-64 is significantly better on F1, exact pattern accuracy, and BCE. PG-PAN is **not** a demonstrated efficient alternative to backpropagation or a scaling architecture. The program is pivoting to its next hypotheses (H05/H07).
+> **Scope matters &mdash; and so do negative results.** This prototype did not establish an accuracy or efficiency advantage. On a synthetic sparse-event task, a tuned one-pass dense Adam baseline matches or beats PG-PAN, is better calibrated, and runs ~12&ndash;16&times; faster in CPU wall time (E4). Stress tests (E5) show the gate's write/recovery effect survives switches and drift only relative to ungated local learning, shrinks under load, and fails a non-additive XOR control. On a natural eventized handwritten-digit task (E6), tuned dense linear and MLP-64 baselines match or beat PG-PAN with no decisive wall-time penalty; dense MLP-64 is significantly better on F1, exact pattern accuracy, and BCE. PG-PAN is **not** a demonstrated efficient alternative to backpropagation or a scaling architecture. The program has opened **Cycle 3** under a stricter target: at matched or greater capability, &le;20% of a tuned baseline on every measured resource axis (see the [Cycle 3 plan](https://github.com/freefall-origin/freefall-origin/blob/main/docs/CYCLE3_PLAN.md)).
 
 [Read the full results and limitations →](https://github.com/freefall-origin/freefall-origin/blob/main/docs/RESULTS.md)
 
@@ -69,9 +69,9 @@ It explores whether a single prediction-error gate can control both sparse compu
 
 ## Roadmap
 
-- **Now** — The bounded falsification cycle is complete (v0.4.0): E5 stress tests and E6 natural eventized task did not establish an advantage over tuned dense baselines. PG-PAN is retained as a negative/mechanism study.
-- **Next** — Pivot to the next hypotheses (H05 relational/vector-symbolic computation, H07 compositional event schemas) with fresh pre-registered falsifiable tests.
-- **Later** — Explore stronger alternative primitives and, if justified by evidence, hardware-aware sparse implementations.
+- **Now** — The bounded falsification cycle is complete (v0.4.0): E5 stress tests and E6 natural eventized task did not establish an advantage over tuned dense baselines. PG-PAN is retained as a negative/mechanism study. Cycle 3 Stage 0 is complete: a pre-registered 80%-of-everything-at-matched-capability gate, a resource-complete measurement harness, and R0 baseline calibration (calibration only; no candidate tested yet).
+- **Next** — Pre-register and run Stage 1 H05 (Relational Vector-Symbolic Event Engine) and H07 (Predictive Reservoir Event Computer) screens against tuned dense baselines with the full resource vector and pre-declared kill criteria.
+- **Later** — Scaling checks; language/compiler/hardware co-design only if a surviving mechanism or profiling justifies it; no frontier/strong-AI claim before broad capability parity, real hardware/energy/cost measurement, and independent replication.
 
 [See the 90-day roadmap →](https://github.com/freefall-origin/freefall-origin/blob/main/docs/ROADMAP.md)
 
