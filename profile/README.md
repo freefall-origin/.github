@@ -69,8 +69,8 @@ It explores whether a single prediction-error gate can control both sparse compu
 
 ## Roadmap
 
-- **Now** — The bounded falsification cycle is complete (v0.4.0): E5 stress tests and E6 natural eventized task did not establish an advantage over tuned dense baselines. PG-PAN is retained as a negative/mechanism study. Cycle 3 Stage 0 is complete: a pre-registered 80%-of-everything-at-matched-capability gate, a resource-complete measurement harness, and R0 baseline calibration (calibration only; no candidate tested yet).
-- **Next** — Pre-register and run Stage 1 H05 (Relational Vector-Symbolic Event Engine) and H07 (Predictive Reservoir Event Computer) screens against tuned dense baselines with the full resource vector and pre-declared kill criteria.
+- **Now** — Cycle 3 Stage 0 (80% resource gate, measurement harness, R0 calibration) and Stage 1 H05/H07 screens are complete. Both Stage 1 candidates were killed under the pre-registered rules: RVSEE solved the toy retrieval but missed the inference-timing limit and is a toy proxy; PREC failed capability parity vs dense MLP. No candidate has survived; see the [Stage 1 results](https://github.com/freefall-origin/freefall-origin/blob/main/docs/STAGE1_RESULTS.md).
+- **Next** — Revise the screen design with a fairer compositional baseline for RVSEE and a stronger pre-registered PREC readout, then re-register before any new held-out run.
 - **Later** — Scaling checks; language/compiler/hardware co-design only if a surviving mechanism or profiling justifies it; no frontier/strong-AI claim before broad capability parity, real hardware/energy/cost measurement, and independent replication.
 
 [See the 90-day roadmap →](https://github.com/freefall-origin/freefall-origin/blob/main/docs/ROADMAP.md)
