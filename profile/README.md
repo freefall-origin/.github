@@ -69,9 +69,9 @@ It explores whether a single prediction-error gate can control both sparse compu
 
 ## Roadmap
 
-- **Now** — Cycle 3 Stage 0 (80% resource gate, measurement harness, R0 calibration) and Stage 1 H05/H07 screens are complete. Both Stage 1 candidates were killed under the pre-registered rules: RVSEE solved the toy retrieval but missed the inference-timing limit and is a toy proxy; PREC failed capability parity vs dense MLP. No candidate has survived; see the [Stage 1 results](https://github.com/freefall-origin/freefall-origin/blob/main/docs/STAGE1_RESULTS.md).
-- **Next** — Revise the screen design with a fairer compositional baseline for RVSEE and a stronger pre-registered PREC readout, then re-register before any new held-out run.
-- **Later** — Scaling checks; language/compiler/hardware co-design only if a surviving mechanism or profiling justifies it; no frontier/strong-AI claim before broad capability parity, real hardware/energy/cost measurement, and independent replication.
+- **Now** — Cycle 3 Stage 0 (gate, harness, R0 calibration) and Stage 1 are complete. H05 RVSEE and H07 PREC were killed under pre-registered rules. **H08 RHEM** (fixed phase-interference sparse memory, no training scenes) is the first narrow Stage 1 survivor: held-out F1/PA **1.000** vs codebook-aware dense MLP-64 **0.9749** on fresh seeds 711–715, with 0.0009 s training, 68 MB peak RSS, 12,288 model bytes and 1.636 µs/sample. It still fails the strict 80% gate on inference/model-size axes (0.454 / 0.407), energy is unmeasured, and the task is a synthetic toy with HRR/VSA/phase-coding prior art — not a general AI claim. See the [H08 protocol](https://github.com/freefall-origin/freefall-origin/blob/main/docs/STAGE1_PROTOCOL_H08.md) and [Stage 1 results](https://github.com/freefall-origin/freefall-origin/blob/main/docs/STAGE1_RESULTS.md).
+- **Next** — Pre-register and run Stage 2 for RHEM: scaling/size sweep, noisy/partial-codeword inputs, and varied tasks against tuned baselines at matched capability.
+- **Later** — Language/compiler/hardware co-design only if a surviving mechanism or profiling justifies it; no frontier/strong-AI claim before broad capability parity, real hardware/energy/cost measurement, and independent replication.
 
 [See the 90-day roadmap →](https://github.com/freefall-origin/freefall-origin/blob/main/docs/ROADMAP.md)
 
